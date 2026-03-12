@@ -1,0 +1,100 @@
+:root {
+    --gold: #d4af37;
+    --dark-bg: #0a0a0a;
+    --charcoal: #1e1e1e;
+    --white: #ffffff;
+}
+
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    background: radial-gradient(circle, #2d2d2d 0%, #000000 100%);
+    color: var(--white);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.hidden { display: none !important; }
+
+.side-controls {
+    position: fixed;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 100;
+}
+
+.side-controls button {
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.gold-card {
+    background: rgba(30, 30, 30, 0.95);
+    padding: 35px;
+    border-radius: 20px;
+    border: 1px solid var(--gold);
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+    text-align: center;
+    width: 90%;
+    max-width: 420px;
+}
+
+.title-gold { font-size: 2.5rem; color: var(--gold); margin: 0; letter-spacing: 4px; }
+.title-gold span { color: white; }
+
+.player-input input {
+    width: 80%;
+    padding: 12px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--gold);
+    color: white;
+    text-align: center;
+    font-size: 1.1rem;
+    margin: 20px 0;
+}
+
+.btn-gold { background: var(--gold); color: black; border: none; padding: 15px; border-radius: 30px; cursor: pointer; width: 100%; font-weight: bold; margin-top: 15px; }
+.btn-outline { background: transparent; color: var(--gold); border: 1px solid var(--gold); padding: 12px; border-radius: 30px; cursor: pointer; width: 100%; margin-top: 10px; }
+
+.levels-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 20px 0; }
+.lvl-box { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border: 1px solid var(--gold); border-radius: 8px; cursor: pointer; }
+.lvl-box.locked { opacity: 0.3; }
+
+.bubble-gold {
+    background: var(--gold);
+    color: black;
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.canvas-clean { width: 220px; height: 220px; margin: 20px auto; border: 1px solid var(--gold); border-radius: 50%; position: relative; }
+.trash-sym { position: absolute; font-size: 2rem; }
+
+/* CENTRADO DE PALABRA */
+.word-area { width: 100%; display: flex; flex-direction: column; align-items: center; }
+.word-gold { font-size: 2.5rem; letter-spacing: 12px; color: var(--gold); margin: 25px 0; text-align: center; width: 100%; font-family: 'Courier New', Courier, monospace; }
+
+.gold-keys { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 500px; }
+.key-btn { background: transparent; border: 1px solid #555; color: white; min-width: 40px; height: 40px; cursor: pointer; border-radius: 5px; }
+.key-btn.correct { background: var(--gold); color: black; border: none; }
+.key-btn.wrong { background: #600; color: white; border: none; }
+
+.modal { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.9); display: flex; justify-content: center; align-items: center; z-index: 200; }
+.modal-gold { background: var(--charcoal); padding: 30px; border-radius: 20px; border: 2px solid var(--gold); max-width: 500px; width: 90%; }

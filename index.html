@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Home: Master of Order</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="side-controls">
+        <button id="mute-btn" title="Silenciar"><i class="fas fa-volume-up"></i></button>
+        <button id="change-music" title="Cambiar Música"><i class="fas fa-music"></i></button>
+        <audio id="bg-music" loop>
+            <source id="music-source" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+        </audio>
+    </div>
+
+    <div id="start-screen" class="screen">
+        <div class="gold-card">
+            <h1 class="title-gold">GOLDEN <span>HOME</span></h1>
+            <p class="subtitle">Elegancia y Orden</p>
+            
+            <div class="player-input">
+                <input type="text" id="player-name" placeholder="Tu nombre..." maxlength="12">
+            </div>
+
+            <div class="setup-row">
+                <select id="difficulty-select">
+                    <option value="8">Fácil (8 fallos)</option>
+                    <option value="6" selected>Medio (6 fallos)</option>
+                    <option value="4">Difícil (4 fallos)</option>
+                </select>
+                <div class="lang-selector">
+                    <button class="lang-btn active" data-lang="es">ES</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+            </div>
+
+            <div class="main-nav">
+                <button id="story-btn" class="btn-gold">INICIAR HISTORIA</button>
+                <button id="levels-btn" class="btn-outline">VER TAREAS</button>
+            </div>
+            <p class="record-text">🏆 Récord: <span id="high-score">0</span> pts</p>
+        </div>
+    </div>
+
+    <div id="levels-screen" class="screen hidden">
+        <div class="gold-card large">
+            <h2>Panel de Tareas</h2>
+            <div id="levels-grid" class="levels-grid"></div>
+            <button class="btn-outline" onclick="location.reload()">VOLVER</button>
+        </div>
+    </div>
+
+    <div id="game-screen" class="screen hidden">
+        <div class="game-wrapper">
+            <header class="game-stat-bar">
+                <div class="stat"><i class="fas fa-clock"></i> <span id="timer">00:00</span></div>
+                <div class="stat"><i class="fas fa-star"></i> <span id="score-val">0</span></div>
+                <button id="exit-game" onclick="location.reload()"><i class="fas fa-times"></i></button>
+            </header>
+
+            <div class="action-zone">
+                <div class="bubble-gold" id="char-speech"></div>
+                <div class="canvas-clean" id="trash-canvas">
+                    <div class="clean-icon"><i class="fas fa-hand-sparkles"></i></div>
+                </div>
+            </div>
+
+            <div class="word-area">
+                <div id="word-display" class="word-gold"></div>
+                <p class="mistake-text">Fallos: <span id="mistake-count">0</span> / <span id="max-mistakes">6</span></p>
+                <div id="keyboard" class="gold-keys"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="edu-modal" class="modal hidden">
+        <div class="modal-gold">
+            <h2 id="edu-title"></h2>
+            <div class="edu-body">
+                <p><strong>¿Para qué sirve?</strong> <br><span id="edu-purpose"></span></p>
+                <p><strong>¿Cómo se hace?</strong> <br><span id="edu-steps"></span></p>
+            </div>
+            <button id="next-level-btn" class="btn-gold">SIGUIENTE TAREA</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
